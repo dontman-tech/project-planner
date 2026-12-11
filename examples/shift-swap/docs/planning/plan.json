@@ -1,0 +1,140 @@
+{
+  "plan": {
+    "project": "Shift Swap",
+    "slug": "shift-swap",
+    "status": "approved",
+    "owner": "Dana Ruiz",
+    "target_v1": "2027-02-05",
+    "last_updated": "2026-12-11",
+    "plan_version": 3,
+    "mode": "interview"
+  },
+  "problem": {
+    "statement": "Café staff at a 40-person, three-site group struggle to swap shifts because trades happen in a group chat where nobody verifies coverage, which leads to understaffed shifts and managers discovering the change after the rota is published.",
+    "users": [
+      { "role": "Staff member", "goal": "Hand off a shift they cannot work and pick up one they can" },
+      { "role": "Site manager", "goal": "Approve swaps without chasing the group chat" }
+    ],
+    "success_metrics": [
+      "80% of swaps confirmed with no message to a manager outside the app",
+      "Median offer-to-confirm under 30 minutes",
+      "Zero shifts with two assignees during the pilot",
+      "Zero cross-site permission incidents in the pilot"
+    ]
+  },
+  "stack": {
+    "frontend": "React 19 + Vite + TypeScript",
+    "backend": "FastAPI on Python 3.12",
+    "database": "Postgres 16 (managed)",
+    "auth": "Clerk, email-link only",
+    "hosting": "Fly.io + GitHub Actions"
+  },
+  "requirements": [
+    { "id": "REQ-001", "title": "Offer a published shift to the open board", "priority": "must", "acceptance": ["AC-001", "AC-002"] },
+    { "id": "REQ-002", "title": "Claim an open shift at the same site", "priority": "must", "acceptance": ["AC-003"] },
+    { "id": "REQ-003", "title": "Manager approves or rejects a claimed swap", "priority": "must", "acceptance": ["AC-004", "AC-005", "AC-006"] },
+    { "id": "REQ-004", "title": "Weekly email digest of open shifts per site", "priority": "nice", "acceptance": [] }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "req": "REQ-001",
+      "given": "a staff member on /shifts with a shift starting more than 2 hours from now",
+      "when": "they tap Offer to swap",
+      "then": "the shift appears on /open for their site within 1 second and is marked Offered in their own list",
+      "error_handling": "when the shift starts in 2 hours or less, the offer action is hidden and the app shows Too late to swap"
+    },
+    {
+      "id": "AC-002",
+      "req": "REQ-001",
+      "given": "a shift already offered",
+      "when": "the same staff member opens it again",
+      "then": "the app shows Already on the open board and offers no second action",
+      "error_handling": "none; the state is terminal for that shift"
+    },
+    {
+      "id": "AC-003",
+      "req": "REQ-002",
+      "given": "an open shift offered by another staff member at the same site",
+      "when": "a staff member taps Claim",
+      "then": "the shift is assigned within 1 second, disappears from /open, and the offerer sees Covered by the claimant",
+      "error_handling": "when two staff claim at once, the second request returns 409 and the app names the winner"
+    },
+    {
+      "id": "AC-004",
+      "req": "REQ-003",
+      "given": "a claimed swap",
+      "when": "the site manager approves it",
+      "then": "the rota shows the new assignee within 1 second and both staff receive email within 5 minutes",
+      "error_handling": "when the manager rejects, both staff receive the reason by email and the shift returns to the original owner"
+    },
+    {
+      "id": "AC-005",
+      "req": "REQ-003",
+      "given": "a staff member without the manager role",
+      "when": "they open /admin/swaps",
+      "then": "the app returns a 403 page and writes an authorization-denied event to the audit log",
+      "error_handling": "expired session redirects to /login with the original path preserved"
+    },
+    {
+      "id": "AC-006",
+      "req": "REQ-003",
+      "given": "a claimed swap whose shift starts within 24 hours",
+      "when": "the manager approves it",
+      "then": "a confirmation step naming the 24-hour rule is required before the rota changes",
+      "error_handling": "cancelling the confirmation leaves the swap in claimed state"
+    }
+  ],
+  "entities": [
+    { "name": "User", "primary_key": "id", "fields": ["id", "email", "display_name", "role", "site_id", "created_at"] },
+    { "name": "Shift", "primary_key": "id", "fields": ["id", "owner_id", "site_id", "starts_at", "ends_at", "status", "claimed_by"] },
+    { "name": "SwapRequest", "primary_key": "id", "fields": ["id", "shift_id", "offered_by", "claimed_by", "decided_by", "decision_note", "status", "created_at"] },
+    { "name": "Site", "primary_key": "id", "fields": ["id", "name"] }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "goal": "A deployed hello world with the schema, sign-in, and CI green.",
+      "tasks": [
+        { "id": "T1.1", "title": "Initialise repo with TypeScript, ESLint, Prettier, .env.example", "ac": [], "status": "done" },
+        { "id": "T1.2", "title": "Create schema and first Alembic migration", "ac": [], "status": "done" },
+        { "id": "T1.3", "title": "Wire Clerk sign-in and protected /me endpoint", "ac": [], "status": "done" },
+        { "id": "T1.4", "title": "Deploy to Fly.io with GitHub Actions", "ac": [], "status": "done" }
+      ]
+    },
+    {
+      "id": "M2",
+      "goal": "One staff member offers a shift and another claims it, end to end.",
+      "tasks": [
+        { "id": "T2.1", "title": "POST /shifts/{id}/offer with the 2-hour cutoff", "ac": ["AC-001"], "status": "todo" },
+        { "id": "T2.2", "title": "Build /shifts and /open with offer action", "ac": ["AC-001"], "status": "todo" },
+        { "id": "T2.3", "title": "POST /swaps/{id}/claim in a transaction", "ac": ["AC-003"], "status": "todo" },
+        { "id": "T2.4", "title": "Claim action and confirmation state", "ac": ["AC-003"], "status": "todo" }
+      ]
+    },
+    {
+      "id": "M3",
+      "goal": "Invalid input, races, and unauthorized access are handled.",
+      "tasks": [
+        { "id": "T3.1", "title": "409 on concurrent claims", "ac": ["AC-003"], "status": "todo" },
+        { "id": "T3.2", "title": "Manager approve and reject with reason", "ac": ["AC-004"], "status": "todo" },
+        { "id": "T3.3", "title": "Manager-only access on /admin/swaps with audit events", "ac": ["AC-005"], "status": "todo" },
+        { "id": "T3.4", "title": "Empty states, skeletons, already-offered message, retry banner", "ac": ["AC-002"], "status": "todo" },
+        { "id": "T3.5", "title": "24-hour confirmation step and E2E test", "ac": ["AC-006"], "status": "todo" }
+      ]
+    },
+    {
+      "id": "M4",
+      "goal": "Pilot-ready release with backups, alerts, and a rehearsed rollback.",
+      "tasks": [
+        { "id": "T4.1", "title": "Manual QA on iPhone SE and Pixel 7 under 3G", "ac": [], "status": "todo" },
+        { "id": "T4.2", "title": "Verify backup restore and alert routing", "ac": [], "status": "todo" },
+        { "id": "T4.3", "title": "Tag v1.0.0, publish manager one-pager, rehearse rollback", "ac": [], "status": "todo" }
+      ]
+    }
+  ],
+  "risks": ["RISK-001", "RISK-002", "RISK-003", "RISK-004"],
+  "decisions": ["DEC-001", "DEC-002", "DEC-003"],
+  "open_questions": ["Q-001", "Q-002", "Q-003"],
+  "assumptions": ["ASM-001", "ASM-002", "ASM-003"]
+}

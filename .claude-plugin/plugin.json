@@ -1,0 +1,10 @@
+{
+  "name": "project-planner",
+  "description": "Run any build project through a 7-section planning process and write the result into the repo as durable docs: PLAN.md, decision log, risk register, open questions, assumptions, status tracker and plan.json.",
+  "version": "0.1.0",
+  "author": {
+    "name": "OpenHands"
+  },
+  "license": "MIT",
+  "keywords": ["planning", "prd", "spec", "mvp", "scope", "project-plan", "acceptance-criteria", "milestones"]
+}

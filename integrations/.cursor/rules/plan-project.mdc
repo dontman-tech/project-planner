@@ -1,0 +1,15 @@
+---
+description: Plan a build project end to end and write the plan into docs/planning/
+globs:
+alwaysApply: false
+---
+
+When the user asks to plan, scope, spec or kick off a project, define an MVP or v1, write a PRD, or asks what to build first before coding:
+
+1. Read `.agents/skills/project-planner/SKILL.md` and follow its workflow exactly.
+2. Read `interview-protocol.md`, `output-contract.md`, `quality-gates.md` and `template.md` from `.agents/skills/project-planner/references/`.
+3. Scaffold with `python3 .agents/skills/project-planner/scripts/scaffold_plan.py --name "<Project>" --owner "<Owner>"`.
+4. Fill `docs/planning/PLAN.md` and the registers, then run `python3 .agents/skills/project-planner/scripts/validate_plan.py --strict` until it passes.
+5. Report what is decided, what is assumed, what is still open, and the next three tasks.
+
+Never invent facts about users, budget, dates or compliance. Record unknowns as `Q-###` or `ASM-###` with a default.

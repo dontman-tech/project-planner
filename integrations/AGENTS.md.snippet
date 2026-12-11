@@ -1,0 +1,10 @@
+## Project planning
+
+When the user asks to plan, scope, spec or kick off a project, define an MVP or v1, write a PRD, or asks what to build first before coding, use the `project-planner` skill:
+
+1. Read `.agents/skills/project-planner/SKILL.md` and follow its workflow.
+2. Read the references it points to: `interview-protocol.md`, `output-contract.md`, `quality-gates.md`, `template.md`.
+3. Scaffold with `python3 .agents/skills/project-planner/scripts/scaffold_plan.py --name "<Project>" --owner "<Owner>"`.
+4. Fill `docs/planning/PLAN.md` and the registers, then run `python3 .agents/skills/project-planner/scripts/validate_plan.py --strict` until it passes.
+
+Never invent facts about users, budget, dates or compliance. Record unknowns as `Q-###` (open question with a default) or `ASM-###` (assumption) instead.

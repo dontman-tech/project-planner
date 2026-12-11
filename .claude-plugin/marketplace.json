@@ -1,0 +1,13 @@
+{
+  "name": "project-planner",
+  "owner": {
+    "name": "OpenHands"
+  },
+  "plugins": [
+    {
+      "name": "project-planner",
+      "source": "./",
+      "description": "Plan any build project through a 7-section process and write the plan, decision log, risks, open questions, assumptions and status tracker into docs/planning/."
+    }
+  ]
+}

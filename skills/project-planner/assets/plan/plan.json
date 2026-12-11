@@ -1,0 +1,119 @@
+{
+  "plan": {
+    "project": "{{PROJECT}}",
+    "slug": "{{SLUG}}",
+    "status": "draft",
+    "owner": "{{OWNER}}",
+    "target_v1": "{{TARGET_V1}}",
+    "last_updated": "{{DATE}}",
+    "plan_version": 1,
+    "mode": "{{MODE}}"
+  },
+  "problem": {
+    "statement": "{{PROBLEM_STATEMENT}}",
+    "users": [
+      { "role": "{{ROLE_1}}", "goal": "{{ROLE_1_GOAL}}" },
+      { "role": "{{ROLE_2}}", "goal": "{{ROLE_2_GOAL}}" }
+    ],
+    "success_metrics": [
+      "{{SUCCESS_METRIC_1}}",
+      "{{SUCCESS_METRIC_2}}"
+    ]
+  },
+  "stack": {
+    "frontend": "{{STACK_FRONTEND}}",
+    "backend": "{{STACK_BACKEND}}",
+    "database": "{{STACK_DATABASE}}",
+    "auth": "{{STACK_AUTH}}",
+    "hosting": "{{STACK_HOSTING}}"
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "{{MUST_HAVE_1}}",
+      "priority": "must",
+      "acceptance": ["AC-001"]
+    },
+    {
+      "id": "REQ-002",
+      "title": "{{MUST_HAVE_2}}",
+      "priority": "must",
+      "acceptance": ["AC-002"]
+    },
+    {
+      "id": "REQ-003",
+      "title": "{{NICE_TO_HAVE_1}}",
+      "priority": "nice",
+      "acceptance": []
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "req": "REQ-001",
+      "given": "{{AC_001_GIVEN}}",
+      "when": "{{AC_001_WHEN}}",
+      "then": "{{AC_001_THEN}}",
+      "error_handling": "{{AC_001_ERROR_BEHAVIOUR}}"
+    },
+    {
+      "id": "AC-002",
+      "req": "REQ-002",
+      "given": "{{AC_002_GIVEN}}",
+      "when": "{{AC_002_WHEN}}",
+      "then": "{{AC_002_THEN}}",
+      "error_handling": "{{AC_002_ERROR_BEHAVIOUR}}"
+    }
+  ],
+  "entities": [
+    {
+      "name": "User",
+      "primary_key": "id",
+      "fields": ["id", "email", "created_at"]
+    },
+    {
+      "name": "{{ENTITY_1}}",
+      "primary_key": "id",
+      "fields": ["id", "user_id"]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "goal": "{{M1_GOAL}}",
+      "tasks": [
+        { "id": "T1.1", "title": "{{M1_TASK_1}}", "ac": [], "status": "todo" },
+        { "id": "T1.2", "title": "{{M1_TASK_2}}", "ac": [], "status": "todo" },
+        { "id": "T1.3", "title": "{{M1_TASK_3}}", "ac": [], "status": "todo" }
+      ]
+    },
+    {
+      "id": "M2",
+      "goal": "{{M2_GOAL}}",
+      "tasks": [
+        { "id": "T2.1", "title": "{{M2_TASK_1}}", "ac": ["AC-001"], "status": "todo" },
+        { "id": "T2.2", "title": "{{M2_TASK_2}}", "ac": ["AC-002"], "status": "todo" }
+      ]
+    },
+    {
+      "id": "M3",
+      "goal": "{{M3_GOAL}}",
+      "tasks": [
+        { "id": "T3.1", "title": "{{M3_TASK_1}}", "ac": ["AC-001"], "status": "todo" },
+        { "id": "T3.2", "title": "{{M3_TASK_2}}", "ac": ["AC-002"], "status": "todo" }
+      ]
+    },
+    {
+      "id": "M4",
+      "goal": "{{M4_GOAL}}",
+      "tasks": [
+        { "id": "T4.1", "title": "{{M4_TASK_1}}", "ac": [], "status": "todo" },
+        { "id": "T4.2", "title": "{{M4_TASK_2}}", "ac": [], "status": "todo" }
+      ]
+    }
+  ],
+  "risks": ["RISK-001"],
+  "decisions": ["DEC-001"],
+  "open_questions": ["Q-001"],
+  "assumptions": ["ASM-001"]
+}
